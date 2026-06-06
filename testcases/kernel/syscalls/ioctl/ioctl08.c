@@ -5,7 +5,7 @@
  */
 
 /*\
- * Tests the ioctl functionality to deduplicate fileranges using
+ * Tests :manpage:`ioctl(2)` functionality to deduplicate fileranges using
  * btrfs filesystem.
  *
  * 1. Sets the same contents for two files and deduplicates it.
@@ -128,10 +128,6 @@ static struct tst_test test = {
 	.filesystems = (struct tst_fs []) {
 		{.type = "btrfs"},
 		{}
-	},
-	.needs_drivers = (const char *const[]) {
-		"btrfs",
-		NULL,
 	},
 };
 #else

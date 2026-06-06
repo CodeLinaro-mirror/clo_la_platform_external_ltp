@@ -43,8 +43,9 @@ users.
        Shell language: ``TST_NEEDS_DEVICE=1``.
 
    * - LTP_REPRODUCIBLE_OUTPUT
-     - When set to ``1`` or ``y`` discards the actual content of the messages
-       printed by the test (suitable for a reproducible output).
+     - When set to ``1`` or ``y`` suppress printing TINFO and TDEBUG messages
+       and discards the actual content of the other messages printed by the
+       test (suitable for a reproducible output).
 
    * - LTP_SINGLE_FS_TYPE
      - Specifies single filesystem to run the test on instead all supported
@@ -68,8 +69,9 @@ users.
        both up and down with this multiplier. This is not yet implemented in the
        shell API.
 
-   * - LTP_IMA_LOAD_POLICY
-     - Load IMA example policy, see :master:`testcases/kernel/security/integrity/ima/README.md`.
+   * - LTP_USR_UID, LTP_USR_GID
+     - Set UID and GID of ``nobody`` user for :doc:`../developers/api_shell_tests`,
+       see :master:`testcases/lib/tst_runas.c`.
 
    * - LTP_VIRT_OVERRIDE
      - Overrides virtual machine detection in the test library. Setting it to
@@ -89,12 +91,34 @@ users.
      - Disable running test cleanup (defined in ``TST_CLEANUP``).
        Shell API only.
 
-   * - LTP_ENABLE_DEBUG
-     - Enable debug info (value ``1`` or ``y``). Equivalent of ``-D`` parameter.
+   * - LTP_DEBUG
+     - Enable debug info (value ``1`` (``y``) or ``2`` for more verbose level).
+       Equivalent of the ``-D`` parameter (see :doc:`../developers/debugging`).
 
-Environment variables for network tests
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-See :master:`testcases/network/README.md`.
+Test specific environment variables
+-----------------------------------
+
+.. list-table::
+   :header-rows: 1
+
+   * - Tests
+     - Variable
+     - Note
+
+   * - IMA
+     - LTP_IMA_LOAD_POLICY=1
+     - Load IMA example policy, see
+       :master:`testcases/kernel/security/integrity/ima/README.md`.
+
+   * - NFS
+     - LTP_NFS_NETNS_USE_LO=1
+     - NFS traffic will go through loopback interface instead of ltp_ns_veth*
+       netns interfaces (useful for debugging whether test failures are related
+       to veth/netns).
+
+   * - Network
+     - *various*
+     - See :master:`testcases/network/README.md`.
 
 Test execution time and timeout
 -------------------------------

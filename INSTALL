@@ -104,10 +104,10 @@ Quick Start
 	$ cd ltp
 	$ ./configure
 	$ make all
-	# make install
-	$ /opt/ltp/runltp
+	$ sudo make install
 
 *NOTE:
+- For running tests use kirk [1].
 - LTP assumes the existence of the nobody, bin, and daemon users and their
 groups.  If these IDs do not exist, certain tests will fail. The respective
 user and group IDs should be the same, i.e. if `nobody's' user ID is 99, then
@@ -116,6 +116,8 @@ its group ID should also be 99. The names of the groups are irrelevant.
 "Using autoconf" above and specify the appropriate path via --prefix.
 DESTDIR= is also honored for install and will install into $DESTDIR/$prefix,
 if you want to install into a chroot or a rootfs for instance.
+
+[1] https://github.com/linux-test-project/kirk
 
 Detailed Installation
 ---------------------
@@ -137,13 +139,7 @@ contributions are welcome.
 3. Build and install everything, as described above. Note the minimum software
    requirements above before doing so.
 
-4. The disk I/O tests can be run by executing the diskio.sh script.  In order
-   for these tests to successfully operate a writable high-density 3.5" floppy
-   must be in the disk drive and a CD-ROM with more than 100Mb of data must be
-   in the CD-ROM drive.  The corresponding tests will fail if either disk is
-   missing.
-
-5. The network tests related installation see testcases/network/README.md.
+4. The network tests related installation see testcases/network/README.md.
 
 Cross compiling
 ---------------
@@ -170,6 +166,22 @@ PKG_CONFIG_LIBDIR=/usr/lib/i386-linux-gnu/pkgconfig CFLAGS=-m32 LDFLAGS=-m32 ./c
 
 * Arch Linux
 PKG_CONFIG_LIBDIR=/usr/lib32/pkgconfig CFLAGS=-m32 LDFLAGS=-m32 ./configure
+
+Kernel modules
+--------------
+
+LTP contains few kernel modules and tests which are using them.
+These require to be built with the same kernel headers as the running kernel (SUT).
+Sometimes the best way to achieve this is to compile them on the SUT.
+
+Due Linux Kernel Driver Interface unstability [1], error during building kernel
+modules does not break the build. Make errors fatal can be done by FORCE_MODULES=1
+make variable.
+
+'modules', 'modules-clean' and 'modules-install' make targets are shortcuts
+to build just these modules and tests.
+
+[1] https://docs.kernel.org/process/stable-api-nonsense.html
 
 Android Users
 -------------

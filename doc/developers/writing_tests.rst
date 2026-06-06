@@ -88,8 +88,7 @@ C coding style
 
 LTP adopted `Linux kernel coding style <https://www.kernel.org/doc/html/latest/process/coding-style.html>`_.
 Run ``make check`` in the test's directory and/or use ``make check-$TCID``, it
-uses (among other checks) our vendoring version of
-`checkpatch.pl <https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/plain/scripts/checkpatch.pl>`_
+uses (among other checks) our vendoring version of :kernel_tree:`scripts/checkpatch.pl`
 script from kernel git tree.
 
 .. note::
@@ -119,8 +118,8 @@ The following linting code can be found when we run ``make check``:
         errno are overwritten before the test has chance to check them.
 
         The macros which are clearly intended to update these variables. That
-        is ``TEST`` and those in ``tst_test_macros.h``. Are of course allowed to
-        update these variables.
+        is ``TEST`` and those in :master:`include/tst_test_macros.h`. Are of
+        course allowed to update these variables.
 
     * - LTP-003
       - Externally visible library symbols have the ``tst_`` prefix
@@ -139,7 +138,7 @@ The following linting code can be found when we run ``make check``:
 
     * - LTP-005
       - Array must terminate with a sentinel value (i.e. ``NULL`` or ``{}``)
-      - When defining arrays in the ``struct tst_test`` structure, we need to
+      - When defining arrays in the :ref:`struct tst_test` structure, we need to
         end the array items with a sentinel ``NULL`` value.
 
 Shell coding style
@@ -179,8 +178,8 @@ Here there are some common sense style rules for shell
 * Quote variables
 * Be consistent
 
-3 Backwards compatibility
-~~~~~~~~~~~~~~~~~~~~~~~~~
+Backwards compatibility
+~~~~~~~~~~~~~~~~~~~~~~~
 
 LTP test should be as backward compatible as possible. Think of an enterprise
 distributions with long term support (more than five years since the initial
@@ -257,9 +256,8 @@ Runtest Files
 ~~~~~~~~~~~~~
 
 The list of tests to be executed is stored in runtest files under the
-:master:`runtest` directory. The default set of runtest files to be executed is
-stored in :master:`scenario_groups/default`. When you add a test, you should add
-corresponding entries into some runtest file(s) as well.
+:master:`runtest` directory. When you add a test, you should add corresponding
+entries into some runtest file(s) as well.
 
 Each line of runtest file contains one test. The first item is the test name.
 All other items, separated by space will be executed as a command.
@@ -363,7 +361,7 @@ LTP C And Shell Test API Comparison
 .. list-table::
     :header-rows: 1
 
-    * - C API ``struct tst_test`` members
+    * - C API :ref:`struct tst_test` members
       - Shell API ``$TST_*`` variables
 
     * - .all_filesystems
@@ -437,7 +435,7 @@ LTP C And Shell Test API Comparison
     * - .needs_device
       - TST_NEEDS_DEVICE
 
-    * - .needs_drivers
+    * - removed
       - TST_NEEDS_DRIVERS
 
     * - .needs_kconfigs
@@ -533,5 +531,5 @@ LTP C And Shell Test API Comparison
     * - C API other structs
       - Shell API ``$TST_*`` variables
 
-    * - struct tst_device
+    * - :ref:`struct tst_device`
       - TST_DEVICE

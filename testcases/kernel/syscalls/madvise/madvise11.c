@@ -5,8 +5,8 @@
 
 /*\
  * Stress a possible race condition between memory pages allocation
- * and soft-offline of unrelated pages as explained in the commit:
- *   d4ae9916ea29 (mm: soft-offline: close the race against page allocation)
+ * and soft-offline of unrelated pages as explained in the commit from v4.18:
+ * d4ae9916ea29 (mm: soft-offline: close the race against page allocation)
  *
  * Control that soft-offlined pages get correctly replaced: with the
  * same content and without SIGBUS generation when accessed.
@@ -417,17 +417,14 @@ static void cleanup(void)
 
 static struct tst_test test = {
 	.needs_root = 1,
-	.needs_drivers = (const char *const []) {
-		HW_MODULE,
-		NULL
-	},
-	.needs_cmds = (const char *[]) {
-		"modprobe",
-		"rmmod",
-		NULL
+	.needs_cmds = (struct tst_cmd[]) {
+		{.cmd = "modprobe"},
+		{.cmd = "rmmod"},
+		{}
 	},
 	.needs_kconfigs = (const char *[]) {
 		"CONFIG_MEMORY_FAILURE=y",
+		"CONFIG_HWPOISON_INJECT",
 		NULL
 	},
 	.runtime = 30,

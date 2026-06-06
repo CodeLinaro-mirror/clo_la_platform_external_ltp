@@ -15,6 +15,11 @@ tst_capability01
 tst_capability02
 tst_cgroup01
 tst_cgroup02
+tst_checkpoint
+tst_checkpoint_parent
+tst_checkpoint_child
+tst_checkpoint_wait_timeout
+tst_checkpoint_wake_timeout
 tst_device
 tst_safe_fileops
 tst_res_hexd
@@ -41,6 +46,7 @@ test_macros03
 test_macros04
 test_macros05
 test_macros06
+tst_filesystems01
 tst_fuzzy_sync01
 tst_fuzzy_sync02
 tst_fuzzy_sync03

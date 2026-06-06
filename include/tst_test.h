@@ -175,7 +175,9 @@ const char *tst_strsig(int sig);
 /**
  * tst_strstatus() - Returns string describing status as returned by wait().
  *
- * WARNING: Not thread safe.
+ * .. warning::
+ *
+ *   Not thread safe.
  *
  * @status: A status as returned by wait()
  * return: A string description for the status e.g. "killed by SIGKILL".
@@ -243,8 +245,8 @@ extern unsigned int tst_variant;
 /**
  * struct tst_ulimit_val - An ulimit resource and value.
  *
- * @resource: Which resource limits should be adjusted. See setrlimit(2) for
- *            the list of the RLIMIT_* constants.
+ * @resource: Which resource limits should be adjusted. See
+ * :manpage:`setrlimit(2)` for the list of the RLIMIT_* constants.
  * @rlim_cur: A limit value.
  */
 struct tst_ulimit_val {
@@ -269,11 +271,11 @@ struct tst_ulimit_val {
  * @mkfs_ver: mkfs tool version. The string format supports relational
  *            operators such as < > <= >= ==.
  *
- * @mnt_flags: MS_* flags passed to mount(2) when the test library mounts a
- *             device in the case of 'tst_test.mount_device'.
+ * @mnt_flags: MS_* flags passed to :manpage:`mount(2)` when the test library
+ *             * mounts a device in the case of 'tst_test.mount_device'.
  *
- * @mnt_data: The data passed to mount(2) when the test library mounts a device
- *            in the case of 'tst_test.mount_device'.
+ * @mnt_data: The data passed to :manpage:`mount(2)` when the test library
+ *            mounts a device in the case of 'tst_test.mount_device'.
  *
  * @min_kver: A minimum kernel version supporting the filesystem which has been
  *            created with mkfs.
@@ -296,7 +298,7 @@ struct tst_fs {
  *
  * @tcnt: A number of tests. If set the test() callback is called tcnt times
  *        and each time passed an increasing counter value.
- * @options: An NULL optstr terminated array of struct tst_option.
+ * @options: An NULL optstr terminated array of :ref:`struct tst_option`.
  *
  * @min_kver: A minimal kernel version the test can run on. e.g. "3.10".
  *
@@ -320,7 +322,7 @@ struct tst_fs {
  * @forks_child: Has to be set if the test intends to fork children.
  *
  * @needs_device: If set a block device is prepared for the test, the device
- *                path and size are set in the struct tst_device variable
+ *                path and size are set in the :ref:`struct tst_device` variable
  *                called tst_device. If $LTP_DEV variable exists in the test
  *                environment the test attempts to use that device first and
  *                only if that fails the test falls back to use loop devices.
@@ -355,11 +357,11 @@ struct tst_fs {
  *                     Testcases that modify system wallclock use this to
  *                     restore the system to the previous state.
  *
- * @all_filesystems: If set the test is executed for all supported filesytems,
+ * @all_filesystems: If set the test is executed for all supported filesystems,
  *                   i.e. file system that is supported by the kernel and has
  *                   mkfs installed on the system.The file system is mounted at
  *                   tst_test.mntpoint and file system details, e.g. type are set
- *                   in the struct tst_device. Each execution is independent,
+ *                   in the :ref:`struct tst_device`. Each execution is independent,
  *                   that means that for each iteration tst_test.setup() is
  *                   called at the test start and tst_test.cleanup() is called
  *                   at the end and tst_brk() only exits test for a single
@@ -432,7 +434,7 @@ struct tst_fs {
  *               and mount options. If tst_test.all_filesystems is not set
  *               the test iterates over file system types defined in the array.
  *               If there is only a single entry in the array with a NULL type,
- *               the test runs just once for the default file sytem i.e.
+ *               the test runs just once for the default file system i.e.
  *               $TST_FS_TYPE.
  *
  * @mntpoint: A mount point where the test library mounts requested file system.
@@ -459,6 +461,14 @@ struct tst_fs {
  *           The runtime is fixed and does not scale with timeout multipliers
  *           (e.g., TIMEOUT_MUL), ensuring consistent test duration across
  *           different environments (e.g., debug vs. stock kernels).
+ *
+ * @min_runtime: Optional lower bound (in seconds) applied after runtime is
+ *           scaled by LTP_RUNTIME_MUL. If the scaled runtime is smaller
+ *           than this value, it will be clamped up to min_runtime.
+ *           This is useful for tests that require a minimum execution
+ *           time to gather sufficient samples or trigger events (e.g.,
+ *           probabilistic or fuzzy synchronization tests).
+ *           If not set, a default minimum of 1 second is enforced.
  *
  * @setup: Setup callback is called once at the start of the test in order to
  *         prepare the test environment.
@@ -488,13 +498,9 @@ struct tst_fs {
  *                  to the test temporary directory from the LTP datafiles
  *                  directory.
  *
- * @needs_drivers: A NULL terminated array of kernel modules required to run
- *                 the test. The module has to be build in or present in order
- *                 for the test to run.
- *
  * @save_restore: A {} terminated array of /proc or /sys files that should
  *                saved at the start of the test and restored at the end. See
- *                tst_sys_conf_save() and struct tst_path_val for details.
+ *                tst_sys_conf_save() and :ref:`struct tst_path_val` for details.
  *
  * @ulimit: A {} terminated array of process limits RLIMIT_* to be adjusted for
  *          the test.
@@ -505,18 +511,25 @@ struct tst_fs {
  *                  and parenthesis are supported, e.g.
  *                  "CONFIG_X86_INTEL_UMIP=y | CONFIG_X86_UIMP=y" is evaluated
  *                  to true if at least one of the options is present.
+ *                  A presence of a config option in the config file does not
+ *                  guarantee that the corresponding functionality is
+ *                  available. For instance, an option might be set to 'm'
+ *                  without the module being installed, or the feature could be
+ *                  disabled via the kernel command line. To address this, the
+ *                  kconfig library implements supplementary runtime checks for
+ *                  specific options required by the tests.
  *
  * @bufs: A description of guarded buffers to be allocated for the test. Guarded
  *        buffers are buffers with poisoned page allocated right before the start
  *        of the buffer and canary right after the end of the buffer. See
- *        struct tst_buffers and tst_buffer_alloc() for details.
+ *        :ref:`struct tst_buffers` and tst_buffers_alloc() for details.
  *
  * @caps: A {} terminated array of capabilities to change before the start of
- *        the test. See struct tst_cap and tst_cap_setup() for details.
+ *        the test. See :ref:`struct tst_cap` and tst_cap_setup() for details.
  *
- * @tags: A {} terminated array of test tags. See struct tst_tag for details.
+ * @tags: A {} terminated array of test tags. See :ref:`struct tst_tag` for details.
  *
- * @needs_cmds: A NULL terminated array of commands required for the test to run.
+ * @needs_cmds: A NULL terminated array of :ref:`struct tst_cmd` required for the test to run.
  *
  * @needs_cgroup_ver: If set the test will run only if the specified cgroup
  *                    version is present on the system.
@@ -584,6 +597,7 @@ struct tst_fs {
 
 	int timeout;
 	int runtime;
+	int min_runtime;
 
 	void (*setup)(void);
 	void (*cleanup)(void);
@@ -594,7 +608,6 @@ struct tst_fs {
 	int (*sample)(int clk_id, long long usec);
 
 	const char *const *resource_files;
-	const char * const *needs_drivers;
 
 	const struct tst_path_val *save_restore;
 
@@ -608,7 +621,7 @@ struct tst_fs {
 
 	const struct tst_tag *tags;
 
-	const char *const *needs_cmds;
+	struct tst_cmd *needs_cmds;
 
 	const enum tst_cg_ver needs_cgroup_ver;
 
@@ -644,7 +657,10 @@ void tst_run_tcases(int argc, char *argv[], struct tst_test *self)
  * functions, checkpoint library, etc. This function re-initializes the test
  * library so that it can be used again.
  *
- * @important The LTP_IPC_PATH variable must be passed to the program environment.
+ * .. warning::
+ *
+ *   The ``LTP_IPC_PATH`` environment variable must be passed to the program
+ *   environment.
  */
 void tst_reinit(void);
 
@@ -680,45 +696,122 @@ void tst_reinit(void);
  */
 int tst_run_script(const char *script_name, char *const params[]);
 
-/*
- * Sets entire timeout in seconds.
+/**
+ * tst_set_timeout() - Sets the timeout for single test iteration.
+ *
+ * Allows to set timeout dynamically during the test setup.
+ *
+ * This is used only for rare cases that the test does something that runs for
+ * a long time and cannot be easily interrupted (otherwise it would set
+ * :c:type:`.runtime <tst_test>` and exit when runtime was exhausted).
+ *
+ * The timeout is multiplied by tst_multiply_timeout() internally in the test
+ * library.
+ *
+ * @timeout: A timeout for a single iteration of the test in seconds.
  */
 void tst_set_timeout(int timeout);
 
+/**
+ * tst_multiply_timeout() - Uses heuristics to multiply a time interval based on
+ * expected CPU slowdowns.
+ *
+ * If a machine is expected to be slow for some reason, e.g. if we run on an
+ * emulated CPU, a user can export :doc:`LTP_TIMEOUT_MUL
+ * <../users/setup_tests>` variable that is used by this call to multiply the
+ * interval.
+ *
+ * Various kernel configuration (debugging) options that slow down the machine
+ * are detected automatically and are taken into account.
+ *
+ * This function is used internally in the test library to multiply various
+ * timeouts to make sure that they match the expected slowdown.
+ *
+ * @timeout: A timeout.
+ *
+ * Return: A timeout multiplied by an expected slowdown coefficient.
+ */
 unsigned int tst_multiply_timeout(unsigned int timeout);
 
-/*
- * Returns remaining test runtime. Test that runs for more than a few seconds
- * should check if they should exit by calling this function regularly.
+/**
+ * tst_remaining_runtime() - Returns the remaining test runtime.
  *
  * The function returns remaining runtime in seconds. If runtime was used up
  * zero is returned.
+ *
+ * Test that runs for more than a few seconds should check if they should exit
+ * by calling this function regularly.
+ *
+ * Return: A remaining test runtime in seconds.
  */
 unsigned int tst_remaining_runtime(void);
 
-/*
- * Sets maximal test runtime in seconds.
+/**
+ * tst_set_runtime() - Sets maximal test runtime in seconds.
+ *
+ * Allows for setting the runtime per test iteration dynamically during the test
+ * setup phase. The runtime is specified in seconds and defines how long the
+ * test is allowed to execute its main workload, excluding the setup and
+ * teardown phases.
+ *
+ * This function is useful for tests where the duration of the main workload can
+ * be controlled or needs to be adjusted dynamically. For example, tests that
+ * run in a loop until the runtime expires can use this function to define how
+ * long they should execute.
+ *
+ * A test that sets a runtime must monitor the remaining time with
+ * tst_remaining_runtime() in the main loop.
+ *
+ * @runtime: A timeout in seconds.
  */
 void tst_set_runtime(int runtime);
 
-/*
- * Create and open a random file inside the given dir path.
- * It unlinks the file after opening and return file descriptor.
+/**
+ * tst_creat_unlinked() - Create, open, and unlink a file.
+ *
+ * Creates and opens a unique file name inside the given directory path,
+ * unlinks the file after opening and returns a file descriptor.
+ *
+ * @path: Path to the directory.
+ * @flags: :manpage:`open(2)` flags.
+ * @mode: :manpage:`open(2)` mode.
+ *
+ * Return: A file descriptor.
  */
 int tst_creat_unlinked(const char *path, int flags, mode_t mode);
 
-/*
- * Returns path to the test temporary directory root (TMPDIR).
+/**
+ * tst_get_tmpdir_root() - Returns path to the test temporary directory root.
+ *
+ * The path is either hardcoded as /tmp or could be overrided by a TMPDIR
+ * environment variable.
+ *
+ * Return: A path to the test temporary directory root.
  */
 const char *tst_get_tmpdir_root(void);
 
-/*
- * Validates exit status of child processes
+/**
+ * tst_cmd_present() - Check if a command is present
+ * @cmd: The name of the command to check for.
+ *
+ * This function iterates through the &tst_test->needs_cmds array. It compares
+ * the given command name with each entry in the array and returns the
+ * &tst_cmd->present flag for the matching command.
+ *
+ * Return: `true` if the command is present, `false` otherwise.
  */
+bool tst_cmd_present(const char *cmd);
+
 int tst_validate_children_(const char *file, const int lineno,
 	unsigned int count);
-#define tst_validate_children(child_count) \
-	tst_validate_children_(__FILE__, __LINE__, (child_count))
+
+/**
+ * tst_validate_children() - Validates exit status of the child processes.
+ *
+ * @count: Number of the child processes.
+ */
+#define tst_validate_children(count) \
+	tst_validate_children_(__FILE__, __LINE__, (count))
 
 #ifndef TST_NO_DEFAULT_MAIN
 

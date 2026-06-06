@@ -9,8 +9,10 @@
 
    users/quick_start
    users/setup_tests
+   users/testers_guide
    users/supported_systems
-   users/stats
+   users/supported_syscalls
+   users/cve_catalog
    users/test_catalog
 
 .. toctree::
@@ -18,6 +20,7 @@
    :hidden:
    :caption: For developers
 
+   developers/ground_rules
    developers/setup_mailinglist
    developers/writing_tests
    developers/test_case_tutorial
@@ -29,6 +32,7 @@
    developers/build_system
    developers/debugging
    developers/documentation
+   developers/todo
 
 .. toctree::
    :maxdepth: 3
@@ -52,8 +56,11 @@ For users
 :doc:`users/supported_systems`
    A list of supported technologies by the LTP framework
 
-:doc:`users/stats`
-   Some LTP statistics
+:doc:`users/supported_syscalls`
+   Syscalls supported by LTP tests
+
+:doc:`users/cve_catalog`
+   LTP reproducers for known CVEs
 
 :doc:`users/test_catalog`
    The LTP test catalog
@@ -64,7 +71,7 @@ For developers
 .. descriptions here are active
 
 :doc:`developers/setup_mailinglist`
-   How to configure git and to start sending patches via :git_man:`send-email`.
+   How to configure git and to start sending patches via :manpage:`git-send-email(1)`.
 
 :doc:`developers/writing_tests`
    Starting guide on writing tests
@@ -95,6 +102,9 @@ For developers
 
 :doc:`developers/documentation`
    How to use and develop LTP documentation
+
+:doc:`developers/todo`
+   List of tasks maintainers are working on
 
 For maintainers
 ---------------

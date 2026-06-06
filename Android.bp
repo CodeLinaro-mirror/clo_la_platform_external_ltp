@@ -116,6 +116,16 @@ cc_defaults {
 
     cflags: [
         // Hacks for bionic compatibility
+        "-DHAVE_STRUCT_FSXATTR",
+        "-DHAVE_STRUCT_FILE_ATTR",
+        "-DHAVE_STRUCT_PROCMAP_QUERY",
+        "-DHAVE_STRUCT_TERMIO",
+        // Explicitly added the following flags to Android.bp to skip LTP20260130's internal LAPI definitions.
+        "-DHAVE_STRUCT_MNT_ID_REQ_MNT_NS_FD",
+        "-DHAVE_STRUCT_UFFDIO_MOVE",
+        "-DHAVE_STRUCT_UFFDIO_WRITEPROTECT",
+        "-DHAVE_STRUCT_UFFDIO_POISON",
+        "-DHAVE_STRUCT_LOGICAL_BLOCK_METADATA_CAP",
         "-include bionic-compat.h",
         "-fcommon", //ld.lld: error: duplicate symbol use_the_ltp_clone_functions__do_not_use_clone
         // Too many files import sched.h so we enable -fcommon locally
@@ -148,7 +158,11 @@ cc_defaults {
         "-Wno-unused-function",
         "-Wno-unused-parameter",
         "-Wno-unused-variable",
-    ],
+    ] + select(release_flag("RELEASE_BUILD_CLANG_VERSION"), {
+        // Suppress locally to unblock r596125 update
+        "clang-r596125": ["-Wno-alloc-size"],
+        default: [],
+    }),
 
     local_include_dirs: [
         "android/include",

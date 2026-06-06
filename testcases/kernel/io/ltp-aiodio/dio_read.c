@@ -28,7 +28,7 @@ static int numchildren = 8;
 static long long writesize = 32 * 1024 * 1024;
 static long long readsize = 32 * 1024 * 1024;
 static long long filesize = 128 * 1024 * 1024;
-static int *children_completed;
+static tst_atomic_t *children_completed;
 static char *iobuf;
 static int fd;
 
@@ -66,20 +66,20 @@ static int do_direct_reads(char *filename, char *bufptr, long long fsize, long l
 	fd = SAFE_OPEN(filename, O_RDONLY | O_DIRECT, 0666);
 
 	while (1) {
+		if (*children_completed >= numchildren) {
+			tst_res(TINFO,
+				"Writers finshed, exiting reader (iteration %i)",
+				iter);
+			goto exit;
+		}
+
+		if (!tst_remaining_runtime()) {
+			tst_res(TINFO, "Test out of runtime, exiting");
+			goto exit;
+		}
+
 		for (offset = 0; offset + rsize < fsize; offset += rsize) {
 			char *bufoff;
-
-			if (*children_completed >= numchildren) {
-				tst_res(TINFO,
-					"Writers finshed, exiting reader (iteration %i)",
-					iter);
-				goto exit;
-			}
-
-			if (!tst_remaining_runtime()) {
-				tst_res(TINFO, "Test out of runtime, exiting");
-				goto exit;
-			}
 
 			w = pread(fd, bufptr, rsize, offset);
 			if (w < 0)
