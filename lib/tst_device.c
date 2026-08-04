@@ -94,13 +94,15 @@ int tst_find_free_loopdev(char *path, size_t path_len)
 		close(ctl_fd);
 		if (rc >= 0) {
 			if (path) {
-				// b/148978487 retry to allow time for device creation
+				unsigned int usec = 1000; /* start with 1ms */
+
 				for (i = 0; i < 50; i++) {
 					path_set = set_dev_loop_path(rc, path, path_len);
-					// set_dev_path returns 1 on success
 					if (!path_set)
 						break;
-					usleep(50000);
+					usleep(usec);
+					if (usec < 100000) /* cap backoff at 100ms */
+						usec *= 2;
 				}
 				if (path_set)
 					tst_brkm(TBROK, NULL, "Could not stat loop device %i", rc);
@@ -165,14 +167,21 @@ int tst_attach_device(const char *dev, const char *file)
 {
 	int dev_fd, file_fd;
 	struct loop_info loopinfo;
-
-	// b/148978487 retry to allow time for device creation
 	int attach_tries = 20;
+	unsigned int usec = 1000; /* start with 1ms */
+
+	if (strlen(file) >= LO_NAME_SIZE) {
+		tst_brkm(TBROK, NULL, "Device name can't be longer than %u chars",
+			 LO_NAME_SIZE);
+	}
+
 	while (attach_tries--) {
 		dev_fd = open(dev, O_RDWR);
 		if (dev_fd >= 0)
 			break;
-		usleep(50000);
+		usleep(usec);
+		if (usec < 100000) /* cap backoff at 100ms */
+			usec *= 2;
 	}
 	if (dev_fd < 0) {
 		tst_resm(TWARN | TERRNO, "open('%s', O_RDWR) failed", dev);
@@ -199,7 +208,7 @@ int tst_attach_device(const char *dev, const char *file)
 	 * LOOP_SET_FD and LOOP_SET_STATUS.
 	 */
 	memset(&loopinfo, 0, sizeof(loopinfo));
-	strcpy(loopinfo.lo_name, file);
+	strncpy(loopinfo.lo_name, file, sizeof(loopinfo.lo_name) - 1);
 
 	if (ioctl(dev_fd, LOOP_SET_STATUS, &loopinfo)) {
 		close(dev_fd);
