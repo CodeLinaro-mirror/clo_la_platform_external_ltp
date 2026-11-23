@@ -41,13 +41,12 @@ static void verify_swapoff(void)
 static void setup(void)
 {
 	is_swap_supported(TEST_FILE);
-	SAFE_MAKE_SWAPFILE_BLKS(SWAP_FILE, 65536);
+	SAFE_MAKE_SWAPFILE_SIZE(SWAP_FILE, 64);
 }
 
 static struct tst_test test = {
 	.mntpoint = MNTPOINT,
 	.mount_device = 1,
-	.dev_min_size = 350,
 	.all_filesystems = 1,
 	.needs_root = 1,
 	.test_all = verify_swapoff,
