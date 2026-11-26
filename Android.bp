@@ -156,6 +156,8 @@ cc_defaults {
         "-Wno-tautological-compare",
         "-Wno-unneeded-internal-declaration",
         "-Wno-unreachable-code-loop-increment",
+        // Bulk-suppressed; see b/590858641 for details
+        "-Wno-unterminated-string-initialization",
         "-Wno-unused-function",
         "-Wno-unused-parameter",
         "-Wno-unused-variable",
