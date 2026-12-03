@@ -41,18 +41,6 @@ cc_library_static {
 }
 
 cc_library_static {
-    name: "libltp_hugetlb",
-    defaults: ["ltp_defaults"],
-    local_include_dirs: [
-        "include",
-        "include/old",
-    ],
-    srcs: [
-        "testcases/kernel/mem/hugetlb/lib/hugetlb.c",
-    ],
-}
-
-cc_library_static {
     name: "libltp_kerntest",
     defaults: ["ltp_defaults"],
     local_include_dirs: [
@@ -65,7 +53,6 @@ cc_library_static {
     ],
     srcs: [
         "testcases/kernel/lib/ksm_helper.c",
-        "testcases/kernel/lib/numa_cpuset.c",
         "testcases/kernel/lib/numa_helper.c",
     ],
 }
@@ -161,6 +148,18 @@ cc_library_static {
         "lib/tst_uid.c",
         "lib/tst_virt.c",
         "lib/tst_wallclock.c",
+    ],
+}
+
+cc_library_static {
+    name: "libltp_ltphugetlb",
+    defaults: ["ltp_defaults"],
+    local_include_dirs: [
+        "include",
+        "include/old",
+    ],
+    srcs: [
+        "libs/hugetlb/tse_hugetlb.c",
     ],
 }
 
@@ -8016,13 +8015,10 @@ cc_test {
     stem: "hugefallocate01",
     defaults: ["ltp_test_defaults"],
     srcs: ["testcases/kernel/mem/hugetlb/hugefallocate/hugefallocate01.c"],
-    local_include_dirs: [
-        "include/old",
-        "testcases/kernel/mem/hugetlb/lib",
-    ],
+    local_include_dirs: ["include/old"],
     static_libs: [
-        "libltp_hugetlb",
         "libltp_ltp",
+        "libltp_ltphugetlb",
     ],
 }
 
@@ -8031,13 +8027,10 @@ cc_test {
     stem: "hugefallocate02",
     defaults: ["ltp_test_defaults"],
     srcs: ["testcases/kernel/mem/hugetlb/hugefallocate/hugefallocate02.c"],
-    local_include_dirs: [
-        "include/old",
-        "testcases/kernel/mem/hugetlb/lib",
-    ],
+    local_include_dirs: ["include/old"],
     static_libs: [
-        "libltp_hugetlb",
         "libltp_ltp",
+        "libltp_ltphugetlb",
     ],
 }
 
@@ -8046,13 +8039,10 @@ cc_test {
     stem: "hugefork01",
     defaults: ["ltp_test_defaults"],
     srcs: ["testcases/kernel/mem/hugetlb/hugefork/hugefork01.c"],
-    local_include_dirs: [
-        "include/old",
-        "testcases/kernel/mem/hugetlb/lib",
-    ],
+    local_include_dirs: ["include/old"],
     static_libs: [
-        "libltp_hugetlb",
         "libltp_ltp",
+        "libltp_ltphugetlb",
     ],
 }
 
@@ -8061,13 +8051,10 @@ cc_test {
     stem: "hugefork02",
     defaults: ["ltp_test_defaults"],
     srcs: ["testcases/kernel/mem/hugetlb/hugefork/hugefork02.c"],
-    local_include_dirs: [
-        "include/old",
-        "testcases/kernel/mem/hugetlb/lib",
-    ],
+    local_include_dirs: ["include/old"],
     static_libs: [
-        "libltp_hugetlb",
         "libltp_ltp",
+        "libltp_ltphugetlb",
     ],
 }
 
@@ -8076,13 +8063,10 @@ cc_test {
     stem: "hugemmap01",
     defaults: ["ltp_test_defaults"],
     srcs: ["testcases/kernel/mem/hugetlb/hugemmap/hugemmap01.c"],
-    local_include_dirs: [
-        "include/old",
-        "testcases/kernel/mem/hugetlb/lib",
-    ],
+    local_include_dirs: ["include/old"],
     static_libs: [
-        "libltp_hugetlb",
         "libltp_ltp",
+        "libltp_ltphugetlb",
     ],
 }
 
@@ -8091,13 +8075,10 @@ cc_test {
     stem: "hugemmap02",
     defaults: ["ltp_test_defaults"],
     srcs: ["testcases/kernel/mem/hugetlb/hugemmap/hugemmap02.c"],
-    local_include_dirs: [
-        "include/old",
-        "testcases/kernel/mem/hugetlb/lib",
-    ],
+    local_include_dirs: ["include/old"],
     static_libs: [
-        "libltp_hugetlb",
         "libltp_ltp",
+        "libltp_ltphugetlb",
     ],
 }
 
@@ -8106,13 +8087,10 @@ cc_test {
     stem: "hugemmap04",
     defaults: ["ltp_test_defaults"],
     srcs: ["testcases/kernel/mem/hugetlb/hugemmap/hugemmap04.c"],
-    local_include_dirs: [
-        "include/old",
-        "testcases/kernel/mem/hugetlb/lib",
-    ],
+    local_include_dirs: ["include/old"],
     static_libs: [
-        "libltp_hugetlb",
         "libltp_ltp",
+        "libltp_ltphugetlb",
     ],
 }
 
@@ -8121,13 +8099,10 @@ cc_test {
     stem: "hugemmap06",
     defaults: ["ltp_test_defaults"],
     srcs: ["testcases/kernel/mem/hugetlb/hugemmap/hugemmap06.c"],
-    local_include_dirs: [
-        "include/old",
-        "testcases/kernel/mem/hugetlb/lib",
-    ],
+    local_include_dirs: ["include/old"],
     static_libs: [
-        "libltp_hugetlb",
         "libltp_ltp",
+        "libltp_ltphugetlb",
     ],
 }
 
@@ -8136,13 +8111,10 @@ cc_test {
     stem: "hugemmap07",
     defaults: ["ltp_test_defaults"],
     srcs: ["testcases/kernel/mem/hugetlb/hugemmap/hugemmap07.c"],
-    local_include_dirs: [
-        "include/old",
-        "testcases/kernel/mem/hugetlb/lib",
-    ],
+    local_include_dirs: ["include/old"],
     static_libs: [
-        "libltp_hugetlb",
         "libltp_ltp",
+        "libltp_ltphugetlb",
     ],
 }
 
@@ -8151,13 +8123,10 @@ cc_test {
     stem: "hugemmap08",
     defaults: ["ltp_test_defaults"],
     srcs: ["testcases/kernel/mem/hugetlb/hugemmap/hugemmap08.c"],
-    local_include_dirs: [
-        "include/old",
-        "testcases/kernel/mem/hugetlb/lib",
-    ],
+    local_include_dirs: ["include/old"],
     static_libs: [
-        "libltp_hugetlb",
         "libltp_ltp",
+        "libltp_ltphugetlb",
     ],
 }
 
@@ -8166,13 +8135,10 @@ cc_test {
     stem: "hugemmap09",
     defaults: ["ltp_test_defaults"],
     srcs: ["testcases/kernel/mem/hugetlb/hugemmap/hugemmap09.c"],
-    local_include_dirs: [
-        "include/old",
-        "testcases/kernel/mem/hugetlb/lib",
-    ],
+    local_include_dirs: ["include/old"],
     static_libs: [
-        "libltp_hugetlb",
         "libltp_ltp",
+        "libltp_ltphugetlb",
     ],
 }
 
@@ -8181,13 +8147,10 @@ cc_test {
     stem: "hugemmap10",
     defaults: ["ltp_test_defaults"],
     srcs: ["testcases/kernel/mem/hugetlb/hugemmap/hugemmap10.c"],
-    local_include_dirs: [
-        "include/old",
-        "testcases/kernel/mem/hugetlb/lib",
-    ],
+    local_include_dirs: ["include/old"],
     static_libs: [
-        "libltp_hugetlb",
         "libltp_ltp",
+        "libltp_ltphugetlb",
     ],
 }
 
@@ -8196,13 +8159,10 @@ cc_test {
     stem: "hugemmap11",
     defaults: ["ltp_test_defaults"],
     srcs: ["testcases/kernel/mem/hugetlb/hugemmap/hugemmap11.c"],
-    local_include_dirs: [
-        "include/old",
-        "testcases/kernel/mem/hugetlb/lib",
-    ],
+    local_include_dirs: ["include/old"],
     static_libs: [
-        "libltp_hugetlb",
         "libltp_ltp",
+        "libltp_ltphugetlb",
     ],
 }
 
@@ -8211,13 +8171,10 @@ cc_test {
     stem: "hugemmap12",
     defaults: ["ltp_test_defaults"],
     srcs: ["testcases/kernel/mem/hugetlb/hugemmap/hugemmap12.c"],
-    local_include_dirs: [
-        "include/old",
-        "testcases/kernel/mem/hugetlb/lib",
-    ],
+    local_include_dirs: ["include/old"],
     static_libs: [
-        "libltp_hugetlb",
         "libltp_ltp",
+        "libltp_ltphugetlb",
     ],
 }
 
@@ -8226,13 +8183,10 @@ cc_test {
     stem: "hugemmap13",
     defaults: ["ltp_test_defaults"],
     srcs: ["testcases/kernel/mem/hugetlb/hugemmap/hugemmap13.c"],
-    local_include_dirs: [
-        "include/old",
-        "testcases/kernel/mem/hugetlb/lib",
-    ],
+    local_include_dirs: ["include/old"],
     static_libs: [
-        "libltp_hugetlb",
         "libltp_ltp",
+        "libltp_ltphugetlb",
     ],
 }
 
@@ -8241,13 +8195,10 @@ cc_test {
     stem: "hugemmap14",
     defaults: ["ltp_test_defaults"],
     srcs: ["testcases/kernel/mem/hugetlb/hugemmap/hugemmap14.c"],
-    local_include_dirs: [
-        "include/old",
-        "testcases/kernel/mem/hugetlb/lib",
-    ],
+    local_include_dirs: ["include/old"],
     static_libs: [
-        "libltp_hugetlb",
         "libltp_ltp",
+        "libltp_ltphugetlb",
     ],
 }
 
@@ -8256,13 +8207,10 @@ cc_test {
     stem: "hugemmap16",
     defaults: ["ltp_test_defaults"],
     srcs: ["testcases/kernel/mem/hugetlb/hugemmap/hugemmap16.c"],
-    local_include_dirs: [
-        "include/old",
-        "testcases/kernel/mem/hugetlb/lib",
-    ],
+    local_include_dirs: ["include/old"],
     static_libs: [
-        "libltp_hugetlb",
         "libltp_ltp",
+        "libltp_ltphugetlb",
     ],
 }
 
@@ -8271,13 +8219,10 @@ cc_test {
     stem: "hugemmap17",
     defaults: ["ltp_test_defaults"],
     srcs: ["testcases/kernel/mem/hugetlb/hugemmap/hugemmap17.c"],
-    local_include_dirs: [
-        "include/old",
-        "testcases/kernel/mem/hugetlb/lib",
-    ],
+    local_include_dirs: ["include/old"],
     static_libs: [
-        "libltp_hugetlb",
         "libltp_ltp",
+        "libltp_ltphugetlb",
     ],
 }
 
@@ -8286,13 +8231,10 @@ cc_test {
     stem: "hugemmap18",
     defaults: ["ltp_test_defaults"],
     srcs: ["testcases/kernel/mem/hugetlb/hugemmap/hugemmap18.c"],
-    local_include_dirs: [
-        "include/old",
-        "testcases/kernel/mem/hugetlb/lib",
-    ],
+    local_include_dirs: ["include/old"],
     static_libs: [
-        "libltp_hugetlb",
         "libltp_ltp",
+        "libltp_ltphugetlb",
     ],
 }
 
@@ -8301,13 +8243,10 @@ cc_test {
     stem: "hugemmap19",
     defaults: ["ltp_test_defaults"],
     srcs: ["testcases/kernel/mem/hugetlb/hugemmap/hugemmap19.c"],
-    local_include_dirs: [
-        "include/old",
-        "testcases/kernel/mem/hugetlb/lib",
-    ],
+    local_include_dirs: ["include/old"],
     static_libs: [
-        "libltp_hugetlb",
         "libltp_ltp",
+        "libltp_ltphugetlb",
     ],
 }
 
@@ -8316,13 +8255,10 @@ cc_test {
     stem: "hugemmap20",
     defaults: ["ltp_test_defaults"],
     srcs: ["testcases/kernel/mem/hugetlb/hugemmap/hugemmap20.c"],
-    local_include_dirs: [
-        "include/old",
-        "testcases/kernel/mem/hugetlb/lib",
-    ],
+    local_include_dirs: ["include/old"],
     static_libs: [
-        "libltp_hugetlb",
         "libltp_ltp",
+        "libltp_ltphugetlb",
     ],
 }
 
@@ -8331,13 +8267,10 @@ cc_test {
     stem: "hugemmap21",
     defaults: ["ltp_test_defaults"],
     srcs: ["testcases/kernel/mem/hugetlb/hugemmap/hugemmap21.c"],
-    local_include_dirs: [
-        "include/old",
-        "testcases/kernel/mem/hugetlb/lib",
-    ],
+    local_include_dirs: ["include/old"],
     static_libs: [
-        "libltp_hugetlb",
         "libltp_ltp",
+        "libltp_ltphugetlb",
     ],
 }
 
@@ -8346,13 +8279,10 @@ cc_test {
     stem: "hugemmap22",
     defaults: ["ltp_test_defaults"],
     srcs: ["testcases/kernel/mem/hugetlb/hugemmap/hugemmap22.c"],
-    local_include_dirs: [
-        "include/old",
-        "testcases/kernel/mem/hugetlb/lib",
-    ],
+    local_include_dirs: ["include/old"],
     static_libs: [
-        "libltp_hugetlb",
         "libltp_ltp",
+        "libltp_ltphugetlb",
     ],
 }
 
@@ -8361,13 +8291,10 @@ cc_test {
     stem: "hugemmap23",
     defaults: ["ltp_test_defaults"],
     srcs: ["testcases/kernel/mem/hugetlb/hugemmap/hugemmap23.c"],
-    local_include_dirs: [
-        "include/old",
-        "testcases/kernel/mem/hugetlb/lib",
-    ],
+    local_include_dirs: ["include/old"],
     static_libs: [
-        "libltp_hugetlb",
         "libltp_ltp",
+        "libltp_ltphugetlb",
     ],
 }
 
@@ -8376,13 +8303,10 @@ cc_test {
     stem: "hugemmap24",
     defaults: ["ltp_test_defaults"],
     srcs: ["testcases/kernel/mem/hugetlb/hugemmap/hugemmap24.c"],
-    local_include_dirs: [
-        "include/old",
-        "testcases/kernel/mem/hugetlb/lib",
-    ],
+    local_include_dirs: ["include/old"],
     static_libs: [
-        "libltp_hugetlb",
         "libltp_ltp",
+        "libltp_ltphugetlb",
     ],
 }
 
@@ -8391,13 +8315,10 @@ cc_test {
     stem: "hugemmap25",
     defaults: ["ltp_test_defaults"],
     srcs: ["testcases/kernel/mem/hugetlb/hugemmap/hugemmap25.c"],
-    local_include_dirs: [
-        "include/old",
-        "testcases/kernel/mem/hugetlb/lib",
-    ],
+    local_include_dirs: ["include/old"],
     static_libs: [
-        "libltp_hugetlb",
         "libltp_ltp",
+        "libltp_ltphugetlb",
     ],
 }
 
@@ -8406,13 +8327,10 @@ cc_test {
     stem: "hugemmap26",
     defaults: ["ltp_test_defaults"],
     srcs: ["testcases/kernel/mem/hugetlb/hugemmap/hugemmap26.c"],
-    local_include_dirs: [
-        "include/old",
-        "testcases/kernel/mem/hugetlb/lib",
-    ],
+    local_include_dirs: ["include/old"],
     static_libs: [
-        "libltp_hugetlb",
         "libltp_ltp",
+        "libltp_ltphugetlb",
     ],
 }
 
@@ -8421,13 +8339,10 @@ cc_test {
     stem: "hugemmap27",
     defaults: ["ltp_test_defaults"],
     srcs: ["testcases/kernel/mem/hugetlb/hugemmap/hugemmap27.c"],
-    local_include_dirs: [
-        "include/old",
-        "testcases/kernel/mem/hugetlb/lib",
-    ],
+    local_include_dirs: ["include/old"],
     static_libs: [
-        "libltp_hugetlb",
         "libltp_ltp",
+        "libltp_ltphugetlb",
     ],
 }
 
@@ -8436,13 +8351,10 @@ cc_test {
     stem: "hugemmap28",
     defaults: ["ltp_test_defaults"],
     srcs: ["testcases/kernel/mem/hugetlb/hugemmap/hugemmap28.c"],
-    local_include_dirs: [
-        "include/old",
-        "testcases/kernel/mem/hugetlb/lib",
-    ],
+    local_include_dirs: ["include/old"],
     static_libs: [
-        "libltp_hugetlb",
         "libltp_ltp",
+        "libltp_ltphugetlb",
     ],
 }
 
@@ -8451,13 +8363,10 @@ cc_test {
     stem: "hugemmap29",
     defaults: ["ltp_test_defaults"],
     srcs: ["testcases/kernel/mem/hugetlb/hugemmap/hugemmap29.c"],
-    local_include_dirs: [
-        "include/old",
-        "testcases/kernel/mem/hugetlb/lib",
-    ],
+    local_include_dirs: ["include/old"],
     static_libs: [
-        "libltp_hugetlb",
         "libltp_ltp",
+        "libltp_ltphugetlb",
     ],
 }
 
@@ -8466,13 +8375,10 @@ cc_test {
     stem: "hugemmap30",
     defaults: ["ltp_test_defaults"],
     srcs: ["testcases/kernel/mem/hugetlb/hugemmap/hugemmap30.c"],
-    local_include_dirs: [
-        "include/old",
-        "testcases/kernel/mem/hugetlb/lib",
-    ],
+    local_include_dirs: ["include/old"],
     static_libs: [
-        "libltp_hugetlb",
         "libltp_ltp",
+        "libltp_ltphugetlb",
     ],
 }
 
@@ -8481,13 +8387,10 @@ cc_test {
     stem: "hugemmap31",
     defaults: ["ltp_test_defaults"],
     srcs: ["testcases/kernel/mem/hugetlb/hugemmap/hugemmap31.c"],
-    local_include_dirs: [
-        "include/old",
-        "testcases/kernel/mem/hugetlb/lib",
-    ],
+    local_include_dirs: ["include/old"],
     static_libs: [
-        "libltp_hugetlb",
         "libltp_ltp",
+        "libltp_ltphugetlb",
     ],
 }
 
@@ -8496,13 +8399,22 @@ cc_test {
     stem: "hugemmap32",
     defaults: ["ltp_test_defaults"],
     srcs: ["testcases/kernel/mem/hugetlb/hugemmap/hugemmap32.c"],
-    local_include_dirs: [
-        "include/old",
-        "testcases/kernel/mem/hugetlb/lib",
-    ],
+    local_include_dirs: ["include/old"],
     static_libs: [
-        "libltp_hugetlb",
         "libltp_ltp",
+        "libltp_ltphugetlb",
+    ],
+}
+
+cc_test {
+    name: "ltp_hugemmap33",
+    stem: "hugemmap33",
+    defaults: ["ltp_test_defaults"],
+    srcs: ["testcases/kernel/mem/hugetlb/hugemmap/hugemmap33.c"],
+    local_include_dirs: ["include/old"],
+    static_libs: [
+        "libltp_ltp",
+        "libltp_ltphugetlb",
     ],
 }
 
@@ -8511,13 +8423,10 @@ cc_test {
     stem: "hugemmap34",
     defaults: ["ltp_test_defaults"],
     srcs: ["testcases/kernel/mem/hugetlb/hugemmap/hugemmap34.c"],
-    local_include_dirs: [
-        "include/old",
-        "testcases/kernel/mem/hugetlb/lib",
-    ],
+    local_include_dirs: ["include/old"],
     static_libs: [
-        "libltp_hugetlb",
         "libltp_ltp",
+        "libltp_ltphugetlb",
     ],
 }
 
@@ -8526,13 +8435,10 @@ cc_test {
     stem: "hugemmap35",
     defaults: ["ltp_test_defaults"],
     srcs: ["testcases/kernel/mem/hugetlb/hugemmap/hugemmap35.c"],
-    local_include_dirs: [
-        "include/old",
-        "testcases/kernel/mem/hugetlb/lib",
-    ],
+    local_include_dirs: ["include/old"],
     static_libs: [
-        "libltp_hugetlb",
         "libltp_ltp",
+        "libltp_ltphugetlb",
     ],
 }
 
@@ -8541,13 +8447,10 @@ cc_test {
     stem: "hugemmap36",
     defaults: ["ltp_test_defaults"],
     srcs: ["testcases/kernel/mem/hugetlb/hugemmap/hugemmap36.c"],
-    local_include_dirs: [
-        "include/old",
-        "testcases/kernel/mem/hugetlb/lib",
-    ],
+    local_include_dirs: ["include/old"],
     static_libs: [
-        "libltp_hugetlb",
         "libltp_ltp",
+        "libltp_ltphugetlb",
     ],
 }
 
@@ -8556,13 +8459,10 @@ cc_test {
     stem: "hugemmap37",
     defaults: ["ltp_test_defaults"],
     srcs: ["testcases/kernel/mem/hugetlb/hugemmap/hugemmap37.c"],
-    local_include_dirs: [
-        "include/old",
-        "testcases/kernel/mem/hugetlb/lib",
-    ],
+    local_include_dirs: ["include/old"],
     static_libs: [
-        "libltp_hugetlb",
         "libltp_ltp",
+        "libltp_ltphugetlb",
     ],
 }
 
@@ -8571,13 +8471,10 @@ cc_test {
     stem: "hugemmap38",
     defaults: ["ltp_test_defaults"],
     srcs: ["testcases/kernel/mem/hugetlb/hugemmap/hugemmap38.c"],
-    local_include_dirs: [
-        "include/old",
-        "testcases/kernel/mem/hugetlb/lib",
-    ],
+    local_include_dirs: ["include/old"],
     static_libs: [
-        "libltp_hugetlb",
         "libltp_ltp",
+        "libltp_ltphugetlb",
     ],
 }
 
@@ -8586,13 +8483,10 @@ cc_test {
     stem: "hugemmap41",
     defaults: ["ltp_test_defaults"],
     srcs: ["testcases/kernel/mem/hugetlb/hugemmap/hugemmap41.c"],
-    local_include_dirs: [
-        "include/old",
-        "testcases/kernel/mem/hugetlb/lib",
-    ],
+    local_include_dirs: ["include/old"],
     static_libs: [
-        "libltp_hugetlb",
         "libltp_ltp",
+        "libltp_ltphugetlb",
     ],
 }
 
@@ -8601,13 +8495,10 @@ cc_test {
     stem: "hugeshmget06",
     defaults: ["ltp_test_defaults"],
     srcs: ["testcases/kernel/mem/hugetlb/hugeshmget/hugeshmget06.c"],
-    local_include_dirs: [
-        "include/old",
-        "testcases/kernel/mem/hugetlb/lib",
-    ],
+    local_include_dirs: ["include/old"],
     static_libs: [
-        "libltp_hugetlb",
         "libltp_ltp",
+        "libltp_ltphugetlb",
     ],
 }
 
@@ -8802,6 +8693,15 @@ cc_test {
     stem: "inotify12",
     defaults: ["ltp_test_defaults"],
     srcs: ["testcases/kernel/syscalls/inotify/inotify12.c"],
+    local_include_dirs: ["include/old"],
+    static_libs: ["libltp_ltp"],
+}
+
+cc_test {
+    name: "ltp_inotify13",
+    stem: "inotify13",
+    defaults: ["ltp_test_defaults"],
+    srcs: ["testcases/kernel/syscalls/inotify/inotify13.c"],
     local_include_dirs: ["include/old"],
     static_libs: ["libltp_ltp"],
 }
@@ -9917,6 +9817,7 @@ cc_test {
     static_libs: [
         "libltp_kerntest",
         "libltp_ltp",
+        "libltp_ltpnuma",
     ],
 }
 
@@ -9947,6 +9848,7 @@ cc_test {
     static_libs: [
         "libltp_kerntest",
         "libltp_ltp",
+        "libltp_ltpnuma",
     ],
 }
 
@@ -12803,6 +12705,7 @@ cc_test {
     static_libs: [
         "libltp_kerntest",
         "libltp_ltp",
+        "libltp_ltpnuma",
     ],
 }
 
@@ -12818,6 +12721,7 @@ cc_test {
     static_libs: [
         "libltp_kerntest",
         "libltp_ltp",
+        "libltp_ltpnuma",
     ],
 }
 
@@ -14626,6 +14530,16 @@ cc_test {
     stem: "pty09",
     defaults: ["ltp_test_defaults"],
     srcs: ["testcases/kernel/pty/pty09.c"],
+    local_include_dirs: ["include/old"],
+    static_libs: ["libltp_ltp"],
+}
+
+cc_test {
+    name: "ltp_pwnescape",
+    stem: "pwnescape",
+    defaults: ["ltp_test_defaults"],
+    srcs: ["testcases/cve/pwnescape.c"],
+    cflags: ["-D_GNU_SOURCE"],
     local_include_dirs: ["include/old"],
     static_libs: ["libltp_ltp"],
 }
