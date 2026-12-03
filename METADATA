@@ -13,12 +13,12 @@ third_party {
   license_note: "would be RESTRICTED save for GFDL in: testcases/kernel/device-drivers/v4l/user_space/doc/spec/*.htm*"
   last_upgrade_date {
     year: 2026
-    month: 11
+    month: 12
     day: 2
   }
   identifier {
     type: "Git"
     value: "https://github.com/linux-test-project/ltp/"
-    version: "aac7fd279e2d844c5c861582ee6ddf00ffa1e499"
+    version: "b603b3a875a9122123a3ed978217c26c1b83da26"
   }
 }
