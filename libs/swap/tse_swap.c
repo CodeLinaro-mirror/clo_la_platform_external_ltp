@@ -144,15 +144,20 @@ int make_swapfile(const char *file, const int lineno,
 	unsigned long blk_size;
 	unsigned int blocks = 0;
 	size_t pg_size = sysconf(_SC_PAGESIZE);
-	char mnt_path[PATH_MAX];
+	char cpy[PATH_MAX];
+	char *mnt_path;
 
-	safe_statvfs(file, lineno, ".", &fs_info);
+	if (snprintf(cpy, sizeof(cpy), "%s", swapfile) >= (int)sizeof(cpy))
+		tst_brk_(file, lineno, TBROK, "Path too long: %s", swapfile);
+
+	mnt_path = safe_dirname(file, lineno, NULL, cpy);
+	safe_statvfs(file, lineno, mnt_path, &fs_info);
 
 	blk_size = fs_info.f_bsize;
 
 	if (method == SWAPFILE_BY_SIZE) {
 		tst_res_(file, lineno, TINFO, "create a swapfile size of %u megabytes (MB)", num);
-		blocks = num * 1024 * 1024 / blk_size;
+		blocks = (uint64_t)num * TST_MB / blk_size;
 	} else if (method == SWAPFILE_BY_BLKS) {
 		blocks = num;
 		tst_res_(file, lineno, TINFO, "create a swapfile with %u block numbers", blocks);
@@ -161,16 +166,14 @@ int make_swapfile(const char *file, const int lineno,
 	}
 
 	/* To guarantee at least one page can be swapped out */
-	if (blk_size * blocks < pg_size) {
+	if ((uint64_t)blk_size * blocks < pg_size) {
 		tst_res_(file, lineno, TWARN, "Swapfile size is less than the system page size. "
 			"Using page size (%lu bytes) instead of block size (%lu bytes).",
 			(unsigned long)pg_size, blk_size);
 		blk_size = pg_size;
 	}
 
-	safe_sscanf(file, lineno, swapfile, "%[^/]", mnt_path);
-
-	if (!tst_fs_has_free(mnt_path, blk_size * blocks, TST_BYTES))
+	if (!tst_fs_has_free(mnt_path, (uint64_t)blk_size * blocks, TST_BYTES))
 		tst_brk_(file, lineno, TCONF, "Insufficient disk space to create swap file");
 
 	/* create file */
